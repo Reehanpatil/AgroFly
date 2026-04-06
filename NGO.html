@@ -1,0 +1,3153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgroFly – Smart Farming with Drone Technology</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --green: #2e7d32;
+        --green-dark: #1b5e20;
+        --green-mid: #388e3c;
+        --green-light: #a5d6a7;
+        --green-pale: #e8f5e9;
+        --yellow: #f9a825;
+        --yellow-light: #fff8e1;
+        --white: #ffffff;
+        --gray-100: #f8faf8;
+        --gray-200: #eef2ee;
+        --gray-400: #94a99a;
+        --gray-700: #2d3b2e;
+        --text: #1a2b1b;
+        --text-muted: #5a7060;
+        --radius: 16px;
+        --radius-sm: 10px;
+        --shadow: 0 4px 24px rgba(46, 125, 50, 0.1);
+        --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.07);
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        color: var(--text);
+        background: var(--white);
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      h5 {
+        font-family: "Syne", sans-serif;
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--gray-200);
+        padding: 0 5%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 68px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "Syne", sans-serif;
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--green);
+        text-decoration: none;
+      }
+      .logo-icon {
+        width: 38px;
+        height: 38px;
+        background: var(--green);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .logo-icon svg {
+        width: 22px;
+        height: 22px;
+        fill: white;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        list-style: none;
+      }
+      .nav-links a {
+        font-size: 15px;
+        color: var(--text-muted);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--green);
+      }
+      .nav-ctas {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .btn {
+        padding: 10px 22px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        transition: all 0.2s;
+        font-family: "DM Sans", sans-serif;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .btn-outline {
+        background: transparent;
+        color: var(--green);
+        border: 1.5px solid var(--green);
+      }
+      .btn-outline:hover {
+        background: var(--green-pale);
+      }
+      .btn-primary {
+        background: var(--green);
+        color: white;
+        box-shadow: 0 4px 16px rgba(46, 125, 50, 0.25);
+      }
+      .btn-primary:hover {
+        background: var(--green-dark);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 20px rgba(46, 125, 50, 0.3);
+      }
+      .btn-yellow {
+        background: var(--yellow);
+        color: var(--text);
+        box-shadow: 0 4px 16px rgba(249, 168, 37, 0.3);
+      }
+      .btn-yellow:hover {
+        background: #f57f17;
+        color: white;
+        transform: translateY(-1px);
+      }
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+      }
+      .hamburger span {
+        width: 24px;
+        height: 2px;
+        background: var(--text);
+        border-radius: 2px;
+        transition: all 0.3s;
+      }
+
+      /* ── HERO ── */
+      .hero {
+        min-height: 100vh;
+        background: linear-gradient(
+          135deg,
+          #0a1f0b 0%,
+          #1b5e20 40%,
+          #2e7d32 100%
+        );
+        display: flex;
+        align-items: center;
+        padding: 100px 5% 60px;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+        max-width: 1280px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(249, 168, 37, 0.2);
+        border: 1px solid rgba(249, 168, 37, 0.4);
+        color: var(--yellow);
+        font-size: 13px;
+        font-weight: 600;
+        padding: 6px 16px;
+        border-radius: 100px;
+        margin-bottom: 24px;
+        letter-spacing: 0.5px;
+      }
+      .hero-title {
+        font-size: clamp(36px, 5vw, 64px);
+        font-weight: 800;
+        color: white;
+        line-height: 1.1;
+        margin-bottom: 20px;
+      }
+      .hero-title span {
+        color: var(--yellow);
+      }
+      .hero-sub {
+        font-size: 18px;
+        color: rgba(255, 255, 255, 0.75);
+        line-height: 1.7;
+        margin-bottom: 36px;
+        font-weight: 300;
+      }
+      .hero-ctas {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .hero-stats {
+        display: flex;
+        gap: 32px;
+        margin-top: 48px;
+        flex-wrap: wrap;
+      }
+      .stat-item {
+      }
+      .stat-num {
+        font-family: "Syne", sans-serif;
+        font-size: 28px;
+        font-weight: 800;
+        color: white;
+      }
+      .stat-label {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.6);
+        margin-top: 2px;
+      }
+      .hero-visual {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .drone-card {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 24px;
+        padding: 32px;
+        width: 100%;
+        max-width: 400px;
+      }
+      .drone-svg-wrap {
+        background: rgba(46, 125, 50, 0.3);
+        border-radius: 16px;
+        padding: 24px;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+      .drone-status {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+      .drone-status-label {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.6);
+      }
+      .status-live {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        color: #69f0ae;
+        font-weight: 600;
+      }
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        background: #69f0ae;
+        border-radius: 50%;
+        animation: pulse 1.5s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.6;
+          transform: scale(1.3);
+        }
+      }
+      .progress-wrap {
+        margin-bottom: 12px;
+      }
+      .progress-label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 6px;
+      }
+      .progress-bar {
+        height: 6px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 100px;
+      }
+      .progress-fill {
+        height: 100%;
+        border-radius: 100px;
+        background: linear-gradient(90deg, #69f0ae, #00bfa5);
+      }
+      .mini-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .mini-stat {
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 10px;
+        padding: 10px 12px;
+      }
+      .mini-stat-val {
+        font-family: "Syne", sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        color: white;
+      }
+      .mini-stat-key {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.5);
+        margin-top: 2px;
+      }
+
+      .floating-chip {
+        position: absolute;
+        background: white;
+        border-radius: 12px;
+        padding: 10px 16px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text);
+        white-space: nowrap;
+      }
+      .chip-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+      }
+      .chip-top {
+        top: -20px;
+        right: -20px;
+        animation: float1 3s ease-in-out infinite;
+      }
+      .chip-bot {
+        bottom: -10px;
+        left: -20px;
+        animation: float2 3.5s ease-in-out infinite;
+      }
+      @keyframes float1 {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-8px);
+        }
+      }
+      @keyframes float2 {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(8px);
+        }
+      }
+
+      /* ── SECTIONS ── */
+      section {
+        padding: 90px 5%;
+      }
+      .section-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+      }
+      .section-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--green-pale);
+        color: var(--green);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        padding: 5px 14px;
+        border-radius: 100px;
+        margin-bottom: 16px;
+      }
+      .section-title {
+        font-size: clamp(28px, 4vw, 44px);
+        font-weight: 800;
+        color: var(--text);
+        line-height: 1.15;
+        margin-bottom: 14px;
+      }
+      .section-sub {
+        font-size: 17px;
+        color: var(--text-muted);
+        max-width: 560px;
+        line-height: 1.7;
+      }
+      .section-header {
+        margin-bottom: 56px;
+      }
+      .section-header.center {
+        text-align: center;
+      }
+      .section-header.center .section-sub {
+        margin: 0 auto;
+      }
+
+      /* ── SERVICES ── */
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 24px;
+      }
+      .service-card {
+        background: var(--white);
+        border: 1.5px solid var(--gray-200);
+        border-radius: var(--radius);
+        padding: 28px 24px;
+        transition: all 0.3s;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+      }
+      .service-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, var(--green-pale), transparent);
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .service-card:hover {
+        border-color: var(--green);
+        transform: translateY(-4px);
+        box-shadow: var(--shadow);
+      }
+      .service-card:hover::before {
+        opacity: 1;
+      }
+      .service-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        background: var(--green-pale);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 18px;
+        font-size: 26px;
+        transition: all 0.3s;
+        position: relative;
+      }
+      .service-card:hover .service-icon {
+        background: var(--green);
+      }
+      .service-name {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 8px;
+      }
+      .service-desc {
+        font-size: 14px;
+        color: var(--text-muted);
+        line-height: 1.6;
+        margin-bottom: 16px;
+      }
+      .service-price {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: var(--gray-100);
+        border-radius: 8px;
+        padding: 10px 14px;
+      }
+      .price-val {
+        font-family: "Syne", sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--green);
+      }
+      .price-unit {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+      .book-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--green);
+        cursor: pointer;
+      }
+
+      /* ── HOW IT WORKS ── */
+      .how-bg {
+        background: var(--gray-100);
+      }
+      .steps-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0;
+        position: relative;
+      }
+      .steps-grid::before {
+        content: "";
+        position: absolute;
+        top: 36px;
+        left: 10%;
+        right: 10%;
+        height: 2px;
+        background: linear-gradient(90deg, var(--green-light), var(--green));
+        z-index: 0;
+      }
+      .step-item {
+        text-align: center;
+        padding: 0 20px;
+        position: relative;
+        z-index: 1;
+      }
+      .step-num {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: var(--green);
+        color: white;
+        font-family: "Syne", sans-serif;
+        font-size: 22px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        box-shadow:
+          0 0 0 8px white,
+          0 0 0 10px var(--green-light);
+      }
+      .step-title {
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 8px;
+      }
+      .step-desc {
+        font-size: 14px;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+
+      /* ── BOOKING ── */
+      .booking-wrap {
+        display: grid;
+        grid-template-columns: 1fr 1.4fr;
+        gap: 48px;
+        align-items: start;
+      }
+      .booking-form {
+        background: var(--white);
+        border-radius: var(--radius);
+        border: 1.5px solid var(--gray-200);
+        padding: 36px;
+        box-shadow: var(--shadow-card);
+      }
+      .form-title {
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--text);
+        margin-bottom: 24px;
+      }
+      .form-group {
+        margin-bottom: 20px;
+      }
+      .form-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-bottom: 7px;
+        display: block;
+        letter-spacing: 0.3px;
+      }
+      .form-control {
+        width: 100%;
+        padding: 12px 16px;
+        border: 1.5px solid var(--gray-200);
+        border-radius: var(--radius-sm);
+        font-size: 15px;
+        font-family: "DM Sans", sans-serif;
+        color: var(--text);
+        background: var(--gray-100);
+        transition: all 0.2s;
+        outline: none;
+      }
+      .form-control:focus {
+        border-color: var(--green);
+        background: white;
+        box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+      }
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .price-preview {
+        background: linear-gradient(135deg, var(--green), var(--green-mid));
+        border-radius: var(--radius-sm);
+        padding: 20px;
+        color: white;
+        margin-bottom: 20px;
+        display: none;
+      }
+      .price-preview.show {
+        display: block;
+      }
+      .pp-label {
+        font-size: 13px;
+        opacity: 0.8;
+        margin-bottom: 4px;
+      }
+      .pp-total {
+        font-family: "Syne", sans-serif;
+        font-size: 32px;
+        font-weight: 800;
+      }
+      .pp-breakdown {
+        font-size: 13px;
+        opacity: 0.75;
+        margin-top: 4px;
+      }
+      .booking-info {
+      }
+      .info-card {
+        border-radius: var(--radius);
+        overflow: hidden;
+        margin-bottom: 24px;
+        border: 1.5px solid var(--gray-200);
+      }
+      .info-map {
+        background: linear-gradient(135deg, #1b5e20, #2e7d32, #43a047);
+        height: 220px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .map-placeholder {
+        text-align: center;
+      }
+      .map-icon {
+        font-size: 40px;
+        margin-bottom: 8px;
+      }
+      .map-text {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 15px;
+        font-weight: 500;
+      }
+      .map-text-sm {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 13px;
+        margin-top: 4px;
+      }
+      .map-pin {
+        position: absolute;
+        width: 36px;
+        height: 36px;
+        background: var(--yellow);
+        border-radius: 50% 50% 50% 0;
+        transform: rotate(-45deg);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+        top: 50%;
+        left: 50%;
+        margin: -18px;
+        animation: bounce 1s ease-in-out infinite;
+      }
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: rotate(-45deg) translateY(0);
+        }
+        50% {
+          transform: rotate(-45deg) translateY(-8px);
+        }
+      }
+      .benefits-list {
+        padding: 24px;
+        background: white;
+      }
+      .benefit-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--gray-200);
+      }
+      .benefit-item:last-child {
+        border-bottom: none;
+      }
+      .benefit-icon {
+        font-size: 20px;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+      .benefit-text h4 {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 2px;
+      }
+      .benefit-text p {
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      /* ── PRICING ── */
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+      .pricing-card {
+        border-radius: var(--radius);
+        border: 1.5px solid var(--gray-200);
+        padding: 32px 28px;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s;
+      }
+      .pricing-card:hover {
+        box-shadow: var(--shadow);
+        transform: translateY(-4px);
+      }
+      .pricing-card.featured {
+        background: var(--green);
+        border-color: var(--green);
+        color: white;
+      }
+      .featured-badge {
+        position: absolute;
+        top: 20px;
+        right: -28px;
+        background: var(--yellow);
+        color: var(--text);
+        font-size: 11px;
+        font-weight: 700;
+        padding: 4px 36px;
+        transform: rotate(40deg);
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+      .plan-name {
+        font-size: 14px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--text-muted);
+        margin-bottom: 12px;
+      }
+      .pricing-card.featured .plan-name {
+        color: rgba(255, 255, 255, 0.7);
+      }
+      .plan-price {
+        font-family: "Syne", sans-serif;
+        font-size: 42px;
+        font-weight: 800;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+      .pricing-card.featured .plan-price {
+        color: white;
+      }
+      .plan-price span {
+        font-size: 18px;
+        font-weight: 500;
+      }
+      .plan-unit {
+        font-size: 14px;
+        color: var(--text-muted);
+        margin-bottom: 24px;
+      }
+      .pricing-card.featured .plan-unit {
+        color: rgba(255, 255, 255, 0.7);
+      }
+      .plan-features {
+        list-style: none;
+        margin-bottom: 28px;
+      }
+      .plan-features li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        padding: 7px 0;
+        color: var(--text-muted);
+      }
+      .pricing-card.featured .plan-features li {
+        color: rgba(255, 255, 255, 0.85);
+      }
+      .check {
+        color: var(--green);
+        font-size: 16px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+      .pricing-card.featured .check {
+        color: var(--yellow);
+      }
+      .btn-white {
+        background: white;
+        color: var(--green);
+        font-family: "DM Sans", sans-serif;
+      }
+      .btn-white:hover {
+        background: var(--yellow-light);
+      }
+
+      /* ── TESTIMONIALS ── */
+      .testimonials-bg {
+        background: var(--gray-100);
+      }
+      .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+      .testimonial-card {
+        background: white;
+        border-radius: var(--radius);
+        padding: 28px;
+        border: 1.5px solid var(--gray-200);
+        transition: all 0.3s;
+      }
+      .testimonial-card:hover {
+        box-shadow: var(--shadow);
+        transform: translateY(-3px);
+      }
+      .stars {
+        font-size: 16px;
+        margin-bottom: 14px;
+        letter-spacing: 2px;
+      }
+      .testimonial-text {
+        font-size: 15px;
+        color: var(--text-muted);
+        line-height: 1.7;
+        margin-bottom: 20px;
+        font-style: italic;
+      }
+      .testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .author-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 16px;
+        color: white;
+      }
+      .author-info h4 {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .author-info p {
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      /* ── DASHBOARD TABS ── */
+      .dashboard-section {
+        background: var(--white);
+      }
+      .tabs {
+        display: flex;
+        gap: 4px;
+        background: var(--gray-100);
+        border-radius: 12px;
+        padding: 4px;
+        margin-bottom: 36px;
+        width: fit-content;
+      }
+      .tab {
+        padding: 10px 24px;
+        border-radius: 9px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        color: var(--text-muted);
+        border: none;
+        background: none;
+        font-family: "DM Sans", sans-serif;
+      }
+      .tab.active {
+        background: white;
+        color: var(--green);
+        box-shadow: var(--shadow-card);
+      }
+      .tab-content {
+        display: none;
+      }
+      .tab-content.active {
+        display: block;
+      }
+      .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        margin-bottom: 28px;
+      }
+      .dash-stat {
+        background: white;
+        border: 1.5px solid var(--gray-200);
+        border-radius: var(--radius-sm);
+        padding: 20px;
+      }
+      .dash-stat-icon {
+        font-size: 24px;
+        margin-bottom: 10px;
+      }
+      .dash-stat-val {
+        font-family: "Syne", sans-serif;
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--text);
+      }
+      .dash-stat-key {
+        font-size: 13px;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+      .dash-stat-change {
+        font-size: 12px;
+        color: #2e7d32;
+        font-weight: 600;
+        margin-top: 4px;
+      }
+      .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      .data-table th {
+        background: var(--gray-100);
+        padding: 12px 16px;
+        text-align: left;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--text-muted);
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        border-bottom: 1.5px solid var(--gray-200);
+      }
+      .data-table td {
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--gray-200);
+        color: var(--text);
+      }
+      .data-table tr:hover td {
+        background: var(--gray-100);
+      }
+      .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 100px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .badge-green {
+        background: #e8f5e9;
+        color: #1b5e20;
+      }
+      .badge-yellow {
+        background: #fff8e1;
+        color: #f57f17;
+      }
+      .badge-blue {
+        background: #e3f2fd;
+        color: #0d47a1;
+      }
+      .badge-red {
+        background: #ffebee;
+        color: #c62828;
+      }
+
+      /* ── OPERATOR ── */
+      .operator-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+      }
+      .operator-card {
+        background: white;
+        border: 1.5px solid var(--gray-200);
+        border-radius: var(--radius);
+        padding: 28px;
+      }
+      .cal-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 4px;
+        margin-top: 16px;
+      }
+      .cal-day {
+        aspect-ratio: 1;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .cal-day.header {
+        color: var(--text-muted);
+        font-size: 11px;
+        cursor: default;
+      }
+      .cal-day.empty {
+      }
+      .cal-day.free {
+        background: var(--green-pale);
+        color: var(--green);
+      }
+      .cal-day.booked {
+        background: #ffebee;
+        color: #c62828;
+      }
+      .cal-day.today {
+        background: var(--green);
+        color: white;
+      }
+      .earnings-bar {
+        display: flex;
+        gap: 4px;
+        align-items: flex-end;
+        height: 80px;
+        margin-top: 16px;
+      }
+      .e-bar {
+        flex: 1;
+        background: var(--green-pale);
+        border-radius: 4px 4px 0 0;
+        min-height: 8px;
+        position: relative;
+        transition: all 0.3s;
+        cursor: pointer;
+      }
+      .e-bar:hover {
+        background: var(--green);
+      }
+      .e-bar span {
+        position: absolute;
+        top: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 9px;
+        color: var(--text-muted);
+        white-space: nowrap;
+      }
+
+      /* ── ADMIN ── */
+      .admin-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        margin-bottom: 28px;
+      }
+      .admin-stat {
+        border-radius: var(--radius-sm);
+        padding: 24px;
+        color: white;
+      }
+      .admin-stat h3 {
+        font-size: 32px;
+        font-weight: 800;
+        font-family: "Syne", sans-serif;
+        margin-bottom: 6px;
+      }
+      .admin-stat p {
+        font-size: 14px;
+        opacity: 0.85;
+      }
+      .analytics-wrap {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 24px;
+      }
+      .analytics-card {
+        background: white;
+        border: 1.5px solid var(--gray-200);
+        border-radius: var(--radius);
+        padding: 24px;
+      }
+      .chart-bars {
+        display: flex;
+        gap: 8px;
+        align-items: flex-end;
+        height: 140px;
+        margin-top: 20px;
+      }
+      .chart-bar {
+        flex: 1;
+        border-radius: 4px 4px 0 0;
+        position: relative;
+        transition: opacity 0.2s;
+        cursor: pointer;
+      }
+      .chart-bar:hover {
+        opacity: 0.8;
+      }
+      .chart-bar-label {
+        text-align: center;
+        font-size: 10px;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+      .pie-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+      }
+      .pie-legend {
+        width: 100%;
+      }
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        margin-bottom: 8px;
+      }
+      .legend-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      /* ── CTA BANNER ── */
+      .cta-banner {
+        background: linear-gradient(
+          135deg,
+          var(--green-dark) 0%,
+          var(--green) 100%
+        );
+        border-radius: 24px;
+        padding: 60px 48px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+        margin: 0 5%;
+        max-width: 1280px;
+      }
+      .cta-text h2 {
+        font-size: 36px;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 12px;
+      }
+      .cta-text p {
+        font-size: 17px;
+        color: rgba(255, 255, 255, 0.75);
+      }
+      .cta-actions {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        flex-shrink: 0;
+      }
+      .cta-wrap {
+        padding: 80px 0;
+        display: flex;
+        justify-content: center;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background: var(--gray-700);
+        color: rgba(255, 255, 255, 0.75);
+        padding: 60px 5% 32px;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 48px;
+        max-width: 1280px;
+        margin: 0 auto 48px;
+      }
+      .footer-brand .logo {
+        color: white;
+        margin-bottom: 14px;
+      }
+      .footer-brand p {
+        font-size: 14px;
+        line-height: 1.7;
+      }
+      .footer-col h4 {
+        font-size: 14px;
+        font-weight: 700;
+        color: white;
+        margin-bottom: 16px;
+        letter-spacing: 0.3px;
+      }
+      .footer-col ul {
+        list-style: none;
+      }
+      .footer-col ul li {
+        margin-bottom: 10px;
+      }
+      .footer-col ul li a {
+        color: rgba(255, 255, 255, 0.6);
+        text-decoration: none;
+        font-size: 14px;
+        transition: color 0.2s;
+      }
+      .footer-col ul li a:hover {
+        color: var(--yellow);
+      }
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 24px;
+        max-width: 1280px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.4);
+      }
+      .footer-badges {
+        display: flex;
+        gap: 12px;
+      }
+      .footer-badge {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        padding: 6px 14px;
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      /* ── MOBILE ── */
+      @media (max-width: 900px) {
+        .nav-links,
+        .nav-ctas {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+        .hero-visual {
+          display: none;
+        }
+        .steps-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .steps-grid::before {
+          display: none;
+        }
+        .booking-wrap {
+          grid-template-columns: 1fr;
+        }
+        .pricing-grid {
+          grid-template-columns: 1fr;
+        }
+        .testimonials-grid {
+          grid-template-columns: 1fr;
+        }
+        .dashboard-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .admin-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .analytics-wrap {
+          grid-template-columns: 1fr;
+        }
+        .operator-grid {
+          grid-template-columns: 1fr;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .cta-banner {
+          flex-direction: column;
+          text-align: center;
+          margin: 0 4%;
+        }
+        .cta-actions {
+          justify-content: center;
+        }
+      }
+      @media (max-width: 600px) {
+        .steps-grid {
+          grid-template-columns: 1fr;
+        }
+        .dashboard-grid,
+        .admin-grid {
+          grid-template-columns: 1fr;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+        section {
+          padding: 60px 4%;
+        }
+        .booking-form {
+          padding: 24px;
+        }
+      }
+
+      /* ── ANIMATIONS ── */
+      .fade-up {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .fade-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .fade-up-delay-1 {
+        transition-delay: 0.1s;
+      }
+      .fade-up-delay-2 {
+        transition-delay: 0.2s;
+      }
+      .fade-up-delay-3 {
+        transition-delay: 0.3s;
+      }
+
+      /* language toggle */
+      .lang-toggle {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--gray-100);
+        border-radius: 8px;
+        padding: 6px 12px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+      }
+      .lang-toggle:hover {
+        background: var(--gray-200);
+      }
+
+      /* whatsapp float */
+      .wa-float {
+        position: fixed;
+        bottom: 28px;
+        right: 28px;
+        z-index: 999;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: #25d366;
+        box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        animation: wa-pop 0.5s 2s both;
+      }
+      .wa-float:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 28px rgba(37, 211, 102, 0.5);
+      }
+      @keyframes wa-pop {
+        from {
+          transform: scale(0);
+        }
+        to {
+          transform: scale(1);
+        }
+      }
+      .wa-float svg {
+        width: 28px;
+        height: 28px;
+        fill: white;
+      }
+
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 2000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .modal-overlay.open {
+        display: flex;
+      }
+      .modal {
+        background: white;
+        border-radius: 20px;
+        padding: 36px;
+        max-width: 460px;
+        width: 100%;
+        position: relative;
+        animation: modal-in 0.3s ease;
+      }
+      @keyframes modal-in {
+        from {
+          transform: scale(0.9);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+      .modal-close {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--gray-100);
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+      }
+      .modal-icon {
+        font-size: 48px;
+        text-align: center;
+        margin-bottom: 16px;
+      }
+      .modal-title {
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--text);
+        margin-bottom: 8px;
+        text-align: center;
+      }
+      .modal-sub {
+        font-size: 15px;
+        color: var(--text-muted);
+        text-align: center;
+        margin-bottom: 24px;
+      }
+      .modal .form-group {
+        margin-bottom: 16px;
+      }
+      .payment-methods {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+      .pay-btn {
+        padding: 14px;
+        border: 1.5px solid var(--gray-200);
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 700;
+        background: white;
+        transition: all 0.2s;
+        font-family: "DM Sans", sans-serif;
+      }
+      .pay-btn:hover {
+        border-color: var(--green);
+        background: var(--green-pale);
+      }
+
+      /* Notification toast */
+      .toast {
+        position: fixed;
+        top: 90px;
+        right: 24px;
+        z-index: 3000;
+        background: var(--green);
+        color: white;
+        border-radius: 12px;
+        padding: 14px 20px;
+        font-size: 14px;
+        font-weight: 600;
+        box-shadow: var(--shadow);
+        transform: translateX(120%);
+        transition: transform 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .toast.show {
+        transform: translateX(0);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav id="navbar">
+      <a class="logo" href="#">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M12 2L2 7l2 1.5V14l8 4 8-4V8.5L22 7l-10-5zm0 2.3l7 3.5-7 3.5-7-3.5 7-3.5zM5 9.3l7 3.5v5.8l-7-3.5V9.3zm14 0v5.8l-7 3.5v-5.8l7-3.5z"
+            />
+          </svg>
+        </div>
+        AgroFly
+      </a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-ctas">
+        <button class="lang-toggle" onclick="toggleLang()">
+          🌐 <span id="lang-label">हिंदी</span>
+        </button>
+        <a href="#" class="btn btn-outline" onclick="openModal('login')"
+          >Login</a
+        >
+        <a href="#" class="btn btn-primary" onclick="openModal('signup')"
+          >Get Started</a
+        >
+      </div>
+      <div class="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">🚁 India's #1 Agri Drone Platform</div>
+          <h1 class="hero-title">
+            Smart Farming with<br /><span>Drone Technology</span>
+          </h1>
+          <p class="hero-sub" id="hero-sub">
+            Connect with certified drone operators for precision agriculture.
+            Save up to 40% on input costs, cover more land faster.
+          </p>
+          <div class="hero-ctas">
+            <a
+              href="#booking"
+              class="btn btn-yellow"
+              style="padding: 14px 32px; font-size: 16px"
+              >🌾 Book Service</a
+            >
+            <a
+              href="#"
+              class="btn btn-outline"
+              style="
+                padding: 14px 32px;
+                font-size: 16px;
+                border-color: rgba(255, 255, 255, 0.4);
+                color: white;
+              "
+              onclick="openModal('operator')"
+              >✈️ Become a Provider</a
+            >
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-num">12,400+</div>
+              <div class="stat-label">Acres Covered</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">380+</div>
+              <div class="stat-label">Drone Operators</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">96%</div>
+              <div class="stat-label">Satisfaction Rate</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div style="position: relative; width: 100%; max-width: 400px">
+            <div class="floating-chip chip-top">
+              <div class="chip-icon" style="background: #e8f5e9">🛸</div>
+              Active Mission
+            </div>
+            <div class="drone-card">
+              <div class="drone-status">
+                <span class="drone-status-label">Drone #AF-247</span>
+                <span class="status-live"
+                  ><span class="status-dot"></span>LIVE</span
+                >
+              </div>
+              <div class="drone-svg-wrap">
+                <svg
+                  width="160"
+                  height="100"
+                  viewBox="0 0 160 100"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <ellipse
+                    cx="80"
+                    cy="55"
+                    rx="18"
+                    ry="6"
+                    fill="rgba(255,255,255,0.2)"
+                  />
+                  <rect
+                    x="62"
+                    y="42"
+                    width="36"
+                    height="20"
+                    rx="4"
+                    fill="rgba(255,255,255,0.9)"
+                  />
+                  <rect
+                    x="70"
+                    y="46"
+                    width="20"
+                    height="12"
+                    rx="2"
+                    fill="#2E7D32"
+                  />
+                  <circle cx="80" cy="52" r="4" fill="#A5D6A7" />
+                  <rect
+                    x="42"
+                    y="44"
+                    width="22"
+                    height="4"
+                    rx="2"
+                    fill="rgba(255,255,255,0.8)"
+                  />
+                  <rect
+                    x="96"
+                    y="44"
+                    width="22"
+                    height="4"
+                    rx="2"
+                    fill="rgba(255,255,255,0.8)"
+                  />
+                  <circle
+                    cx="42"
+                    cy="42"
+                    r="8"
+                    fill="none"
+                    stroke="rgba(255,255,255,0.6)"
+                    stroke-width="2"
+                  />
+                  <circle cx="42" cy="42" r="4" fill="rgba(255,255,255,0.8)" />
+                  <circle
+                    cx="118"
+                    cy="42"
+                    r="8"
+                    fill="none"
+                    stroke="rgba(255,255,255,0.6)"
+                    stroke-width="2"
+                  />
+                  <circle cx="118" cy="42" r="4" fill="rgba(255,255,255,0.8)" />
+                  <rect
+                    x="76"
+                    y="62"
+                    width="8"
+                    height="12"
+                    rx="2"
+                    fill="rgba(255,255,255,0.6)"
+                  />
+                  <rect
+                    x="72"
+                    y="68"
+                    width="4"
+                    height="16"
+                    rx="1"
+                    fill="rgba(105,240,174,0.8)"
+                  />
+                  <rect
+                    x="76"
+                    y="68"
+                    width="4"
+                    height="20"
+                    rx="1"
+                    fill="rgba(105,240,174,0.8)"
+                  />
+                  <rect
+                    x="80"
+                    y="68"
+                    width="4"
+                    height="18"
+                    rx="1"
+                    fill="rgba(105,240,174,0.8)"
+                  />
+                  <rect
+                    x="84"
+                    y="68"
+                    width="4"
+                    height="22"
+                    rx="1"
+                    fill="rgba(105,240,174,0.8)"
+                  />
+                  <line
+                    x1="50"
+                    y1="28"
+                    x2="50"
+                    y2="18"
+                    stroke="rgba(255,255,255,0.3)"
+                    stroke-width="1"
+                    stroke-dasharray="3,3"
+                  />
+                  <line
+                    x1="80"
+                    y1="25"
+                    x2="80"
+                    y2="15"
+                    stroke="rgba(255,255,255,0.3)"
+                    stroke-width="1"
+                    stroke-dasharray="3,3"
+                  />
+                  <line
+                    x1="110"
+                    y1="28"
+                    x2="110"
+                    y2="18"
+                    stroke="rgba(255,255,255,0.3)"
+                    stroke-width="1"
+                    stroke-dasharray="3,3"
+                  />
+                </svg>
+              </div>
+              <div class="progress-wrap">
+                <div class="progress-label">
+                  <span>Mission Progress</span><span id="prog-pct">67%</span>
+                </div>
+                <div class="progress-bar">
+                  <div
+                    class="progress-fill"
+                    id="prog-fill"
+                    style="width: 67%"
+                  ></div>
+                </div>
+              </div>
+              <div class="mini-stats">
+                <div class="mini-stat">
+                  <div class="mini-stat-val">4.2 ha</div>
+                  <div class="mini-stat-key">Area Covered</div>
+                </div>
+                <div class="mini-stat">
+                  <div class="mini-stat-val">18 min</div>
+                  <div class="mini-stat-key">Time Left</div>
+                </div>
+                <div class="mini-stat">
+                  <div class="mini-stat-val">84%</div>
+                  <div class="mini-stat-key">Battery</div>
+                </div>
+                <div class="mini-stat">
+                  <div class="mini-stat-val">6.2L</div>
+                  <div class="mini-stat-key">Liquid Left</div>
+                </div>
+              </div>
+            </div>
+            <div class="floating-chip chip-bot">
+              <div class="chip-icon" style="background: #fff8e1">✅</div>
+              Booking Confirmed
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="section-inner">
+        <div class="section-header center fade-up">
+          <div class="section-tag">🚁 Our Services</div>
+          <h2 class="section-title">Precision Agriculture,<br />Done Right</h2>
+          <p class="section-sub" id="services-sub">
+            From pesticide spraying to NDVI crop analysis — our drone operators
+            cover every agricultural need with precision and efficiency.
+          </p>
+        </div>
+        <div class="services-grid">
+          <div
+            class="service-card fade-up"
+            onclick="selectService('Pesticide Spraying')"
+          >
+            <div class="service-icon">🌿</div>
+            <div class="service-name">Pesticide Spraying</div>
+            <div class="service-desc">
+              Uniform and targeted pesticide application with 8-12L tank
+              capacity. Reduces chemical usage by 30%.
+            </div>
+            <div class="service-price">
+              <div>
+                <div class="price-val">₹399</div>
+                <div class="price-unit">per acre</div>
+              </div>
+              <span class="book-chip">Book Now →</span>
+            </div>
+          </div>
+          <div
+            class="service-card fade-up fade-up-delay-1"
+            onclick="selectService('Fertilizer Spraying')"
+          >
+            <div class="service-icon">🌱</div>
+            <div class="service-name">Fertilizer Spraying</div>
+            <div class="service-desc">
+              Precision liquid fertilizer application for uniform crop
+              nutrition. GPS-guided coverage mapping included.
+            </div>
+            <div class="service-price">
+              <div>
+                <div class="price-val">₹349</div>
+                <div class="price-unit">per acre</div>
+              </div>
+              <span class="book-chip">Book Now →</span>
+            </div>
+          </div>
+          <div
+            class="service-card fade-up fade-up-delay-2"
+            onclick="selectService('Crop Monitoring (NDVI)')"
+          >
+            <div class="service-icon">📡</div>
+            <div class="service-name">Crop Monitoring (NDVI)</div>
+            <div class="service-desc">
+              Multispectral imaging for crop health analysis, disease detection,
+              and yield prediction reports.
+            </div>
+            <div class="service-price">
+              <div>
+                <div class="price-val">₹549</div>
+                <div class="price-unit">per acre</div>
+              </div>
+              <span class="book-chip">Book Now →</span>
+            </div>
+          </div>
+          <div
+            class="service-card fade-up"
+            onclick="selectService('Seed Spreading')"
+          >
+            <div class="service-icon">🌾</div>
+            <div class="service-name">Seed Spreading</div>
+            <div class="service-desc">
+              Variable-rate seeding with precision GPS control. Covers paddy,
+              wheat, mustard, and more.
+            </div>
+            <div class="service-price">
+              <div>
+                <div class="price-val">₹299</div>
+                <div class="price-unit">per acre</div>
+              </div>
+              <span class="book-chip">Book Now →</span>
+            </div>
+          </div>
+          <div
+            class="service-card fade-up fade-up-delay-1"
+            onclick="selectService('Land Survey')"
+          >
+            <div class="service-icon">🗺️</div>
+            <div class="service-name">Land Survey</div>
+            <div class="service-desc">
+              High-resolution orthomosaic maps, 3D terrain models, and boundary
+              mapping using LiDAR drones.
+            </div>
+            <div class="service-price">
+              <div>
+                <div class="price-val">₹699</div>
+                <div class="price-unit">per acre</div>
+              </div>
+              <span class="book-chip">Book Now →</span>
+            </div>
+          </div>
+          <div
+            class="service-card fade-up fade-up-delay-2"
+            style="
+              background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+              border-color: var(--green-light);
+              cursor: default;
+            "
+          >
+            <div
+              class="service-icon"
+              style="background: rgba(46, 125, 50, 0.1)"
+            >
+              🤖
+            </div>
+            <div class="service-name">AI Crop Advisor</div>
+            <div class="service-desc">
+              AI-powered disease detection and personalized crop health
+              recommendations. Coming soon!
+            </div>
+            <div class="service-price">
+              <div>
+                <div class="price-val" style="color: var(--text-muted)">
+                  Soon
+                </div>
+                <div class="price-unit">Beta Q2 2025</div>
+              </div>
+              <span class="book-chip" style="color: var(--text-muted)"
+                >Notify Me</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-bg" id="how">
+      <div class="section-inner">
+        <div class="section-header center fade-up">
+          <div class="section-tag">⚡ Process</div>
+          <h2 class="section-title">Book in 4 Simple Steps</h2>
+        </div>
+        <div class="steps-grid fade-up">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-title">Choose Service</div>
+            <div class="step-desc">
+              Select the drone service suited for your crop type and field
+              condition.
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-title">Enter Details</div>
+            <div class="step-desc">
+              Add your field location, acreage, and preferred date & time slot.
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-title">Pay Securely</div>
+            <div class="step-desc">
+              Pay via UPI, Razorpay, or card. Instant booking confirmation.
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">4</div>
+            <div class="step-title">Get Service</div>
+            <div class="step-desc">
+              Drone operator arrives at scheduled time. Track in real-time.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKING -->
+    <section id="booking">
+      <div class="section-inner">
+        <div class="section-header fade-up">
+          <div class="section-tag">📅 Book Now</div>
+          <h2 class="section-title">Book Your Drone Service</h2>
+          <p class="section-sub">
+            Fill in your details and get instant price calculation.
+          </p>
+        </div>
+        <div class="booking-wrap">
+          <div class="booking-form fade-up">
+            <div class="form-title">📋 Service Booking</div>
+            <div class="form-group">
+              <label class="form-label">Service Type</label>
+              <select
+                class="form-control"
+                id="service-select"
+                onchange="calcPrice()"
+              >
+                <option value="">Select a service...</option>
+                <option value="399">Pesticide Spraying — ₹399/acre</option>
+                <option value="349">Fertilizer Spraying — ₹349/acre</option>
+                <option value="549">Crop Monitoring (NDVI) — ₹549/acre</option>
+                <option value="299">Seed Spreading — ₹299/acre</option>
+                <option value="699">Land Survey — ₹699/acre</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Land Size (Acres)</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="acres-input"
+                  placeholder="e.g. 5"
+                  min="1"
+                  onchange="calcPrice()"
+                  oninput="calcPrice()"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Crop Type</label>
+                <select class="form-control">
+                  <option>Wheat</option>
+                  <option>Paddy / Rice</option>
+                  <option>Sugarcane</option>
+                  <option>Cotton</option>
+                  <option>Mustard</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">📍 Village / Location</label>
+              <input
+                type="text"
+                class="form-control"
+                id="location-input"
+                placeholder="Enter village or pin a location on map"
+              />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">📅 Preferred Date</label>
+                <input
+                  type="date"
+                  class="form-control"
+                  id="date-input"
+                  min=""
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">🕐 Time Slot</label>
+                <select class="form-control">
+                  <option>6:00 AM – 9:00 AM</option>
+                  <option>9:00 AM – 12:00 PM</option>
+                  <option>3:00 PM – 6:00 PM</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">📱 Mobile Number</label>
+              <input
+                type="tel"
+                class="form-control"
+                placeholder="+91 XXXXX XXXXX"
+              />
+            </div>
+            <div class="price-preview" id="price-preview">
+              <div class="pp-label">Estimated Total</div>
+              <div class="pp-total" id="price-total">₹0</div>
+              <div class="pp-breakdown" id="price-breakdown"></div>
+            </div>
+            <button
+              class="btn btn-primary"
+              style="width: 100%; padding: 16px; font-size: 16px"
+              onclick="openPayment()"
+            >
+              💳 Proceed to Payment
+            </button>
+            <p
+              style="
+                text-align: center;
+                font-size: 12px;
+                color: var(--text-muted);
+                margin-top: 12px;
+              "
+            >
+              🔒 Secure payment via Razorpay · UPI · Netbanking
+            </p>
+          </div>
+          <div class="booking-info fade-up fade-up-delay-1">
+            <div class="info-card">
+              <div class="info-map">
+                <div class="map-pin"></div>
+                <div class="map-placeholder">
+                  <div class="map-icon">🗺️</div>
+                  <div class="map-text">Interactive Field Map</div>
+                  <div class="map-text-sm">
+                    Click to open full map & draw field boundary
+                  </div>
+                </div>
+              </div>
+              <div class="benefits-list">
+                <div class="benefit-item">
+                  <div class="benefit-icon">✅</div>
+                  <div class="benefit-text">
+                    <h4>Certified Operators</h4>
+                    <p>All operators DGCA licensed and insured</p>
+                  </div>
+                </div>
+                <div class="benefit-item">
+                  <div class="benefit-icon">📊</div>
+                  <div class="benefit-text">
+                    <h4>Digital Report</h4>
+                    <p>PDF report with coverage maps after service</p>
+                  </div>
+                </div>
+                <div class="benefit-item">
+                  <div class="benefit-icon">💬</div>
+                  <div class="benefit-text">
+                    <h4>WhatsApp Updates</h4>
+                    <p>Real-time updates via WhatsApp notifications</p>
+                  </div>
+                </div>
+                <div class="benefit-item">
+                  <div class="benefit-icon">🔄</div>
+                  <div class="benefit-text">
+                    <h4>Free Rescheduling</h4>
+                    <p>Cancel or reschedule up to 24hrs before</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="how-bg" id="pricing">
+      <div class="section-inner">
+        <div class="section-header center fade-up">
+          <div class="section-tag">💰 Pricing Plans</div>
+          <h2 class="section-title">Transparent, Affordable Plans</h2>
+          <p class="section-sub">
+            No hidden charges. Pay per use or subscribe for better rates.
+          </p>
+        </div>
+        <div class="pricing-grid fade-up">
+          <div class="pricing-card">
+            <div class="plan-name">Pay Per Use</div>
+            <div class="plan-price"><span>₹</span>299</div>
+            <div class="plan-unit">per acre onwards</div>
+            <ul class="plan-features">
+              <li><span class="check">✓</span> All 5 service types</li>
+              <li><span class="check">✓</span> Digital service report</li>
+              <li><span class="check">✓</span> WhatsApp notifications</li>
+              <li><span class="check">✓</span> Free rescheduling</li>
+              <li style="opacity: 0.4"><span>✗</span> Priority booking</li>
+              <li style="opacity: 0.4"><span>✗</span> AI crop advisor</li>
+            </ul>
+            <button
+              class="btn btn-outline"
+              style="width: 100%; padding: 14px; font-size: 15px"
+              onclick="openModal('signup')"
+            >
+              Get Started
+            </button>
+          </div>
+          <div class="pricing-card featured">
+            <div class="featured-badge">POPULAR</div>
+            <div class="plan-name">Kisan Pro</div>
+            <div class="plan-price"><span>₹</span>1,499</div>
+            <div class="plan-unit">per month · 10 acres</div>
+            <ul class="plan-features">
+              <li><span class="check">✓</span> All services included</li>
+              <li><span class="check">✓</span> Priority booking (6hr)</li>
+              <li><span class="check">✓</span> Detailed NDVI reports</li>
+              <li><span class="check">✓</span> AI crop health advisor</li>
+              <li><span class="check">✓</span> Dedicated support</li>
+              <li><span class="check">✓</span> 15% discount on extra acres</li>
+            </ul>
+            <button
+              class="btn btn-white btn-primary"
+              style="
+                width: 100%;
+                padding: 14px;
+                font-size: 15px;
+                background: white;
+                color: var(--green);
+              "
+              onclick="openModal('signup')"
+            >
+              Start Free Trial
+            </button>
+          </div>
+          <div class="pricing-card">
+            <div class="plan-name">FPO / Cooperative</div>
+            <div class="plan-price"><span>₹</span>Custom</div>
+            <div class="plan-unit">volume pricing</div>
+            <ul class="plan-features">
+              <li><span class="check">✓</span> 100+ acres per month</li>
+              <li><span class="check">✓</span> Dedicated fleet</li>
+              <li><span class="check">✓</span> Custom reporting portal</li>
+              <li><span class="check">✓</span> API integration</li>
+              <li><span class="check">✓</span> Subsidised govt pricing</li>
+              <li><span class="check">✓</span> On-site training</li>
+            </ul>
+            <button
+              class="btn btn-outline"
+              style="width: 100%; padding: 14px; font-size: 15px"
+              onclick="openModal('login')"
+            >
+              Contact Sales
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials-bg" id="testimonials">
+      <div class="section-inner">
+        <div class="section-header center fade-up">
+          <div class="section-tag">💬 Reviews</div>
+          <h2 class="section-title">Farmers Love AgroFly</h2>
+        </div>
+        <div class="testimonials-grid">
+          <div class="testimonial-card fade-up">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <div class="testimonial-text">
+              "Earlier I used to hire 12 laborers for pesticide work on 8 acres.
+              Now one drone in 45 minutes and uniform coverage. My crop yield
+              increased by 22% last season!"
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar" style="background: #2e7d32">RS</div>
+              <div class="author-info">
+                <h4>Ramesh Singh</h4>
+                <p>Wheat Farmer, Haryana</p>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card fade-up fade-up-delay-1">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <div class="testimonial-text">
+              "NDVI report from AgroFly helped me identify nitrogen deficiency
+              in the north patch before it spread. Saved me at least ₹25,000 in
+              potential crop loss."
+            </div>
+            <div class="testimonial-author">
+              <div
+                class="author-avatar"
+                style="background: #f9a825; color: #1a2b1b"
+              >
+                PK
+              </div>
+              <div class="author-info">
+                <h4>Priya Kulkarni</h4>
+                <p>Sugarcane Farmer, Maharashtra</p>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card fade-up fade-up-delay-2">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <div class="testimonial-text">
+              "Booking is so easy on WhatsApp! The drone operator came exactly
+              on time. Got the service report PDF within 2 hours. Bahut achha
+              service hai bhai!"
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar" style="background: #1565c0">MV</div>
+              <div class="author-info">
+                <h4>Mohammed Varsi</h4>
+                <p>Rice Farmer, Telangana</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section class="dashboard-section" id="dashboard">
+      <div class="section-inner">
+        <div class="section-header fade-up">
+          <div class="section-tag">📊 Dashboards</div>
+          <h2 class="section-title">Powerful Control Panels</h2>
+        </div>
+        <div class="tabs fade-up">
+          <button class="tab active" onclick="switchTab('farmer')">
+            👨‍🌾 Farmer Dashboard
+          </button>
+          <button class="tab" onclick="switchTab('operator')">
+            🚁 Operator Dashboard
+          </button>
+          <button class="tab" onclick="switchTab('admin')">
+            🛡️ Admin Panel
+          </button>
+        </div>
+
+        <!-- FARMER -->
+        <div class="tab-content active" id="tab-farmer">
+          <div class="dashboard-grid">
+            <div class="dash-stat">
+              <div class="dash-stat-icon">📅</div>
+              <div class="dash-stat-val">12</div>
+              <div class="dash-stat-key">Total Bookings</div>
+              <div class="dash-stat-change">↑ 3 this month</div>
+            </div>
+            <div class="dash-stat">
+              <div class="dash-stat-icon">🌾</div>
+              <div class="dash-stat-val">48 ac</div>
+              <div class="dash-stat-key">Area Covered</div>
+              <div class="dash-stat-change">↑ 8 ac new</div>
+            </div>
+            <div class="dash-stat">
+              <div class="dash-stat-icon">💰</div>
+              <div class="dash-stat-val">₹14.2K</div>
+              <div class="dash-stat-key">Total Spent</div>
+              <div class="dash-stat-change">Avg ₹380/ac</div>
+            </div>
+            <div class="dash-stat">
+              <div class="dash-stat-icon">⭐</div>
+              <div class="dash-stat-val">4.9</div>
+              <div class="dash-stat-key">Your Rating</div>
+              <div class="dash-stat-change">12 reviews given</div>
+            </div>
+          </div>
+          <div
+            style="
+              background: white;
+              border: 1.5px solid var(--gray-200);
+              border-radius: var(--radius);
+              overflow: hidden;
+            "
+          >
+            <div
+              style="
+                padding: 20px 24px;
+                border-bottom: 1px solid var(--gray-200);
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              "
+            >
+              <h3 style="font-size: 17px; font-weight: 700">Booking History</h3>
+              <button
+                class="btn btn-primary"
+                style="padding: 8px 18px; font-size: 13px"
+                onclick="openModal('signup')"
+              >
+                + New Booking
+              </button>
+            </div>
+            <div style="overflow-x: auto">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Booking ID</th>
+                    <th>Service</th>
+                    <th>Date</th>
+                    <th>Area</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Report</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>#AF-1024</td>
+                    <td>Pesticide Spraying</td>
+                    <td>Apr 02, 2025</td>
+                    <td>6 acres</td>
+                    <td>₹2,394</td>
+                    <td><span class="badge badge-green">Completed</span></td>
+                    <td>
+                      <a
+                        href="#"
+                        style="
+                          color: var(--green);
+                          font-weight: 600;
+                          font-size: 13px;
+                        "
+                        >📄 Download</a
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>#AF-1023</td>
+                    <td>Crop Monitoring</td>
+                    <td>Mar 28, 2025</td>
+                    <td>8 acres</td>
+                    <td>₹4,392</td>
+                    <td><span class="badge badge-green">Completed</span></td>
+                    <td>
+                      <a
+                        href="#"
+                        style="
+                          color: var(--green);
+                          font-weight: 600;
+                          font-size: 13px;
+                        "
+                        >📄 Download</a
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>#AF-1025</td>
+                    <td>Fertilizer Spraying</td>
+                    <td>Apr 08, 2025</td>
+                    <td>10 acres</td>
+                    <td>₹3,490</td>
+                    <td><span class="badge badge-yellow">Scheduled</span></td>
+                    <td>
+                      <span style="font-size: 13px; color: var(--text-muted)"
+                        >Pending</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>#AF-1026</td>
+                    <td>Seed Spreading</td>
+                    <td>Apr 12, 2025</td>
+                    <td>5 acres</td>
+                    <td>₹1,495</td>
+                    <td><span class="badge badge-blue">Confirmed</span></td>
+                    <td>
+                      <span style="font-size: 13px; color: var(--text-muted)"
+                        >Pending</span
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- OPERATOR -->
+        <div class="tab-content" id="tab-operator">
+          <div class="operator-grid">
+            <div>
+              <div
+                class="dashboard-grid"
+                style="grid-template-columns: 1fr 1fr; margin-bottom: 20px"
+              >
+                <div class="dash-stat">
+                  <div class="dash-stat-icon">🚁</div>
+                  <div class="dash-stat-val">28</div>
+                  <div class="dash-stat-key">Jobs Done</div>
+                </div>
+                <div class="dash-stat">
+                  <div class="dash-stat-icon">💰</div>
+                  <div class="dash-stat-val">₹42K</div>
+                  <div class="dash-stat-key">This Month</div>
+                </div>
+                <div class="dash-stat">
+                  <div class="dash-stat-icon">⭐</div>
+                  <div class="dash-stat-val">4.8</div>
+                  <div class="dash-stat-key">Rating</div>
+                </div>
+                <div class="dash-stat">
+                  <div class="dash-stat-icon">📍</div>
+                  <div class="dash-stat-val">136 ac</div>
+                  <div class="dash-stat-key">Total Area</div>
+                </div>
+              </div>
+              <div class="operator-card">
+                <h3
+                  style="font-size: 16px; font-weight: 700; margin-bottom: 4px"
+                >
+                  Weekly Earnings
+                </h3>
+                <p style="font-size: 13px; color: var(--text-muted)">
+                  April 2025
+                </p>
+                <div class="earnings-bar">
+                  <div>
+                    <div
+                      class="e-bar"
+                      style="height: 45%; background: var(--green-pale)"
+                    ></div>
+                    <div class="chart-bar-label">Mon</div>
+                  </div>
+                  <div>
+                    <div
+                      class="e-bar"
+                      style="height: 70%; background: var(--green-light)"
+                    ></div>
+                    <div class="chart-bar-label">Tue</div>
+                  </div>
+                  <div>
+                    <div
+                      class="e-bar"
+                      style="height: 55%; background: var(--green-pale)"
+                    ></div>
+                    <div class="chart-bar-label">Wed</div>
+                  </div>
+                  <div>
+                    <div
+                      class="e-bar"
+                      style="height: 90%; background: var(--green)"
+                    ></div>
+                    <div class="chart-bar-label">Thu</div>
+                  </div>
+                  <div>
+                    <div
+                      class="e-bar"
+                      style="height: 65%; background: var(--green-light)"
+                    ></div>
+                    <div class="chart-bar-label">Fri</div>
+                  </div>
+                  <div>
+                    <div
+                      class="e-bar"
+                      style="height: 30%; background: var(--green-pale)"
+                    ></div>
+                    <div class="chart-bar-label">Sat</div>
+                  </div>
+                  <div>
+                    <div
+                      class="e-bar"
+                      style="height: 10%; background: var(--gray-200)"
+                    ></div>
+                    <div class="chart-bar-label">Sun</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="operator-card">
+              <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 4px">
+                Availability Calendar
+              </h3>
+              <p
+                style="
+                  font-size: 13px;
+                  color: var(--text-muted);
+                  margin-bottom: 12px;
+                "
+              >
+                April 2025 · Click to toggle availability
+              </p>
+              <div
+                style="
+                  display: flex;
+                  gap: 16px;
+                  margin-bottom: 12px;
+                  flex-wrap: wrap;
+                "
+              >
+                <span
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+                    font-size: 12px;
+                  "
+                  ><span
+                    style="
+                      width: 12px;
+                      height: 12px;
+                      background: var(--green-pale);
+                      border-radius: 3px;
+                      display: inline-block;
+                    "
+                  ></span
+                  >Available</span
+                >
+                <span
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+                    font-size: 12px;
+                  "
+                  ><span
+                    style="
+                      width: 12px;
+                      height: 12px;
+                      background: #ffebee;
+                      border-radius: 3px;
+                      display: inline-block;
+                    "
+                  ></span
+                  >Booked</span
+                >
+                <span
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+                    font-size: 12px;
+                  "
+                  ><span
+                    style="
+                      width: 12px;
+                      height: 12px;
+                      background: var(--green);
+                      border-radius: 3px;
+                      display: inline-block;
+                    "
+                  ></span
+                  >Today</span
+                >
+              </div>
+              <div class="cal-grid">
+                <div class="cal-day header">Su</div>
+                <div class="cal-day header">Mo</div>
+                <div class="cal-day header">Tu</div>
+                <div class="cal-day header">We</div>
+                <div class="cal-day header">Th</div>
+                <div class="cal-day header">Fr</div>
+                <div class="cal-day header">Sa</div>
+                <div class="cal-day empty"></div>
+                <div class="cal-day empty"></div>
+                <div class="cal-day free" onclick="toggleDay(this)">1</div>
+                <div class="cal-day free" onclick="toggleDay(this)">2</div>
+                <div class="cal-day booked">3</div>
+                <div class="cal-day free" onclick="toggleDay(this)">4</div>
+                <div class="cal-day free" onclick="toggleDay(this)">5</div>
+                <div class="cal-day free" onclick="toggleDay(this)">6</div>
+                <div class="cal-day today">7</div>
+                <div class="cal-day booked">8</div>
+                <div class="cal-day free" onclick="toggleDay(this)">9</div>
+                <div class="cal-day free" onclick="toggleDay(this)">10</div>
+                <div class="cal-day booked">11</div>
+                <div class="cal-day free" onclick="toggleDay(this)">12</div>
+                <div class="cal-day free" onclick="toggleDay(this)">13</div>
+                <div class="cal-day free" onclick="toggleDay(this)">14</div>
+                <div class="cal-day free" onclick="toggleDay(this)">15</div>
+                <div class="cal-day booked">16</div>
+                <div class="cal-day free" onclick="toggleDay(this)">17</div>
+                <div class="cal-day free" onclick="toggleDay(this)">18</div>
+                <div class="cal-day free" onclick="toggleDay(this)">19</div>
+                <div class="cal-day free" onclick="toggleDay(this)">20</div>
+                <div class="cal-day booked">21</div>
+                <div class="cal-day free" onclick="toggleDay(this)">22</div>
+                <div class="cal-day free" onclick="toggleDay(this)">23</div>
+                <div class="cal-day free" onclick="toggleDay(this)">24</div>
+                <div class="cal-day free" onclick="toggleDay(this)">25</div>
+                <div class="cal-day free" onclick="toggleDay(this)">26</div>
+                <div class="cal-day free" onclick="toggleDay(this)">27</div>
+                <div class="cal-day free" onclick="toggleDay(this)">28</div>
+                <div class="cal-day free" onclick="toggleDay(this)">29</div>
+                <div class="cal-day free" onclick="toggleDay(this)">30</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADMIN -->
+        <div class="tab-content" id="tab-admin">
+          <div class="admin-grid">
+            <div
+              class="admin-stat"
+              style="background: linear-gradient(135deg, #2e7d32, #43a047)"
+            >
+              <h3>1,284</h3>
+              <p>Total Users</p>
+            </div>
+            <div
+              class="admin-stat"
+              style="background: linear-gradient(135deg, #f57f17, #f9a825)"
+            >
+              <h3>383</h3>
+              <p>Operators</p>
+            </div>
+            <div
+              class="admin-stat"
+              style="background: linear-gradient(135deg, #1565c0, #1976d2)"
+            >
+              <h3>4,891</h3>
+              <p>Bookings</p>
+            </div>
+            <div
+              class="admin-stat"
+              style="background: linear-gradient(135deg, #6a1b9a, #8e24aa)"
+            >
+              <h3>₹18.4L</h3>
+              <p>Revenue</p>
+            </div>
+          </div>
+          <div class="analytics-wrap">
+            <div class="analytics-card">
+              <h3 style="font-size: 17px; font-weight: 700">
+                Monthly Bookings & Revenue
+              </h3>
+              <p
+                style="
+                  font-size: 13px;
+                  color: var(--text-muted);
+                  margin-top: 4px;
+                "
+              >
+                Jan–Apr 2025
+              </p>
+              <div class="chart-bars">
+                <div>
+                  <div
+                    class="chart-bar"
+                    style="height: 55%; background: var(--green-pale)"
+                  ></div>
+                  <div class="chart-bar-label">Jan</div>
+                </div>
+                <div>
+                  <div
+                    class="chart-bar"
+                    style="height: 72%; background: var(--green-light)"
+                  ></div>
+                  <div class="chart-bar-label">Feb</div>
+                </div>
+                <div>
+                  <div
+                    class="chart-bar"
+                    style="height: 85%; background: var(--green-mid)"
+                  ></div>
+                  <div class="chart-bar-label">Mar</div>
+                </div>
+                <div>
+                  <div
+                    class="chart-bar"
+                    style="height: 100%; background: var(--green)"
+                  ></div>
+                  <div class="chart-bar-label">Apr</div>
+                </div>
+              </div>
+            </div>
+            <div class="analytics-card">
+              <h3 style="font-size: 17px; font-weight: 700">Service Mix</h3>
+              <div class="pie-wrap">
+                <svg width="120" height="120" viewBox="0 0 120 120">
+                  <circle
+                    r="50"
+                    cx="60"
+                    cy="60"
+                    fill="transparent"
+                    stroke="#2E7D32"
+                    stroke-width="20"
+                    stroke-dasharray="157 157"
+                    stroke-dashoffset="0"
+                  />
+                  <circle
+                    r="50"
+                    cx="60"
+                    cy="60"
+                    fill="transparent"
+                    stroke="#A5D6A7"
+                    stroke-width="20"
+                    stroke-dasharray="94 220"
+                    stroke-dashoffset="-157"
+                  />
+                  <circle
+                    r="50"
+                    cx="60"
+                    cy="60"
+                    fill="transparent"
+                    stroke="#F9A825"
+                    stroke-width="20"
+                    stroke-dasharray="47 267"
+                    stroke-dashoffset="-251"
+                  />
+                  <circle
+                    r="50"
+                    cx="60"
+                    cy="60"
+                    fill="transparent"
+                    stroke="#81C784"
+                    stroke-width="20"
+                    stroke-dasharray="19 295"
+                    stroke-dashoffset="-298"
+                  />
+                </svg>
+                <div class="pie-legend">
+                  <div class="legend-item">
+                    <div class="legend-dot" style="background: #2e7d32"></div>
+                    <span style="font-size: 13px"
+                      >Pesticide Spraying — 50%</span
+                    >
+                  </div>
+                  <div class="legend-item">
+                    <div class="legend-dot" style="background: #a5d6a7"></div>
+                    <span style="font-size: 13px">Fertilizer — 30%</span>
+                  </div>
+                  <div class="legend-item">
+                    <div class="legend-dot" style="background: #f9a825"></div>
+                    <span style="font-size: 13px">Monitoring — 15%</span>
+                  </div>
+                  <div class="legend-item">
+                    <div class="legend-dot" style="background: #81c784"></div>
+                    <span style="font-size: 13px">Others — 5%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <div class="cta-wrap">
+      <div class="cta-banner" style="max-width: 1280px; width: 90%">
+        <div class="cta-text">
+          <h2>Ready to Transform Your Farm?</h2>
+          <p>
+            Join 12,000+ farmers already using AgroFly. First booking 10% off!
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a
+            href="#booking"
+            class="btn btn-yellow"
+            style="padding: 16px 36px; font-size: 16px"
+            >Book Your First Service</a
+          >
+          <a
+            href="#"
+            class="btn btn-outline"
+            style="
+              padding: 16px 28px;
+              font-size: 16px;
+              border-color: rgba(255, 255, 255, 0.4);
+              color: white;
+            "
+            onclick="openModal('operator')"
+            >Become an Operator</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a
+            class="logo"
+            href="#"
+            style="color: white; margin-bottom: 16px; display: flex"
+          >
+            <div class="logo-icon">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12 2L2 7l2 1.5V14l8 4 8-4V8.5L22 7l-10-5zm0 2.3l7 3.5-7 3.5-7-3.5 7-3.5zM5 9.3l7 3.5v5.8l-7-3.5V9.3zm14 0v5.8l-7 3.5v-5.8l7-3.5z"
+                />
+              </svg>
+            </div>
+            AgroFly
+          </a>
+          <p style="margin-bottom: 20px">
+            India's most trusted agri-drone marketplace. Connecting 12,000+
+            farmers with 380+ certified operators across 18 states.
+          </p>
+          <div style="display: flex; gap: 10px">
+            <div class="footer-badge">DGCA Approved</div>
+            <div class="footer-badge">ISO 9001:2015</div>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#">Pesticide Spraying</a></li>
+            <li><a href="#">Fertilizer Spraying</a></li>
+            <li><a href="#">Crop Monitoring</a></li>
+            <li><a href="#">Seed Spreading</a></li>
+            <li><a href="#">Land Survey</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">How It Works</a></li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="#">📞 1800-AGROFLY</a></li>
+            <li><a href="#">💬 WhatsApp Support</a></li>
+            <li><a href="#">📧 hello@agrofly.in</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 AgroFly Technologies Pvt. Ltd. All rights reserved.</span>
+        <span>Made with 💚 for Indian Farmers</span>
+      </div>
+    </footer>
+
+    <!-- WA FLOAT -->
+    <div class="wa-float" onclick="showToast('Opening WhatsApp...', '💬')">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"
+        />
+        <path
+          d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.118 1.524 5.847L0 24l6.323-1.496A11.947 11.947 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.045-1.393l-.361-.215-3.752.888.904-3.657-.235-.374A9.786 9.786 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"
+        />
+      </svg>
+    </div>
+
+    <!-- MODALS -->
+    <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+      <div class="modal" id="modal-box">
+        <button class="modal-close" onclick="closeModalDirect()">✕</button>
+        <div id="modal-content"></div>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+      // Price calc
+      const prices = { 399: 399, 349: 349, 549: 549, 299: 299, 699: 699 };
+      const serviceNames = {
+        399: "Pesticide Spraying",
+        349: "Fertilizer Spraying",
+        549: "Crop Monitoring",
+        299: "Seed Spreading",
+        699: "Land Survey",
+      };
+      function calcPrice() {
+        const svc = document.getElementById("service-select").value;
+        const ac = parseFloat(document.getElementById("acres-input").value);
+        const pp = document.getElementById("price-preview");
+        if (svc && ac > 0) {
+          const base = prices[svc] * ac;
+          const gst = Math.round(base * 0.18);
+          const total = base + gst;
+          document.getElementById("price-total").textContent =
+            "₹" + total.toLocaleString("en-IN");
+          document.getElementById("price-breakdown").textContent =
+            `₹${prices[svc]}/acre × ${ac} acres + 18% GST (₹${gst.toLocaleString("en-IN")})`;
+          pp.classList.add("show");
+        } else {
+          pp.classList.remove("show");
+        }
+      }
+      function selectService(name) {
+        const map = {
+          "Pesticide Spraying": "399",
+          "Fertilizer Spraying": "349",
+          "Crop Monitoring (NDVI)": "549",
+          "Seed Spreading": "299",
+          "Land Survey": "699",
+        };
+        const sel = document.getElementById("service-select");
+        sel.value = map[name] || "";
+        calcPrice();
+        document
+          .getElementById("booking")
+          .scrollIntoView({ behavior: "smooth" });
+      }
+
+      // TABS
+      function switchTab(id) {
+        document.querySelectorAll(".tab").forEach((t, i) => {
+          const ids = ["farmer", "operator", "admin"];
+          t.classList.toggle("active", ids[i] === id);
+        });
+        document
+          .querySelectorAll(".tab-content")
+          .forEach((c) => c.classList.remove("active"));
+        document.getElementById("tab-" + id).classList.add("active");
+      }
+
+      // CALENDAR
+      function toggleDay(el) {
+        if (el.classList.contains("free")) {
+          el.classList.remove("free");
+          el.classList.add("booked");
+        } else if (el.classList.contains("booked")) {
+          el.classList.remove("booked");
+          el.classList.add("free");
+        }
+      }
+
+      // MODALS
+      const modalTemplates = {
+        login: `<div class="modal-icon">👋</div><div class="modal-title">Welcome Back</div><div class="modal-sub">Login to your AgroFly account</div><div class="form-group"><label class="form-label">Mobile / Email</label><input class="form-control" placeholder="+91 XXXXX XXXXX"></div><div class="form-group"><label class="form-label">Password</label><input class="form-control" type="password" placeholder="Enter password"></div><button class="btn btn-primary" style="width:100%;padding:14px;font-size:15px;margin-top:8px;" onclick="showToast('Login successful!','✅');closeModalDirect()">Login →</button><p style="text-align:center;font-size:13px;color:var(--text-muted);margin-top:16px;">Don't have an account? <a href="#" style="color:var(--green);font-weight:600;" onclick="openModal('signup')">Sign Up</a></p>`,
+        signup: `<div class="modal-icon">🌾</div><div class="modal-title">Join AgroFly</div><div class="modal-sub">Create your farmer account</div><div class="form-row"><div class="form-group"><label class="form-label">First Name</label><input class="form-control" placeholder="Ramesh"></div><div class="form-group"><label class="form-label">Last Name</label><input class="form-control" placeholder="Singh"></div></div><div class="form-group"><label class="form-label">Mobile Number</label><input class="form-control" placeholder="+91 XXXXX XXXXX"></div><div class="form-group"><label class="form-label">State</label><select class="form-control"><option>Haryana</option><option>Punjab</option><option>Maharashtra</option><option>UP</option><option>MP</option><option>Rajasthan</option><option>Other</option></select></div><button class="btn btn-primary" style="width:100%;padding:14px;font-size:15px;margin-top:8px;" onclick="showToast('Account created! Welcome to AgroFly 🚁','🎉');closeModalDirect()">Create Account →</button>`,
+        operator: `<div class="modal-icon">🚁</div><div class="modal-title">Become a Drone Operator</div><div class="modal-sub">Join 380+ certified operators on AgroFly</div><div class="form-group"><label class="form-label">Full Name</label><input class="form-control" placeholder="Your name"></div><div class="form-group"><label class="form-label">DGCA License Number</label><input class="form-control" placeholder="DGCA-XXXX-XXXX"></div><div class="form-group"><label class="form-label">Drone Model</label><select class="form-control"><option>DJI Agras T40</option><option>DJI Agras T20P</option><option>Garuda V2</option><option>IdeaForge SWITCH</option><option>Other</option></select></div><div class="form-group"><label class="form-label">Service Area (State)</label><select class="form-control"><option>Haryana</option><option>Punjab</option><option>Maharashtra</option><option>UP</option><option>MP</option></select></div><button class="btn btn-primary" style="width:100%;padding:14px;font-size:15px;margin-top:8px;" onclick="showToast('Application submitted! We will verify in 48 hours.','📋');closeModalDirect()">Submit Application →</button>`,
+        payment: `<div class="modal-icon">💳</div><div class="modal-title">Complete Payment</div><div class="modal-sub" id="modal-pay-amount">Pay securely via Razorpay</div><div class="payment-methods"><button class="pay-btn" onclick="completePay('UPI')">📱 UPI</button><button class="pay-btn" onclick="completePay('Card')">💳 Card</button><button class="pay-btn" onclick="completePay('Netbanking')">🏦 Netbanking</button><button class="pay-btn" onclick="completePay('Wallet')">👛 Wallet</button></div><div style="background:var(--gray-100);border-radius:10px;padding:14px;font-size:13px;color:var(--text-muted);text-align:center;">🔒 256-bit SSL Encrypted · Powered by Razorpay</div>`,
+      };
+      function openModal(type) {
+        document.getElementById("modal-content").innerHTML =
+          modalTemplates[type] || "";
+        document.getElementById("modal-overlay").classList.add("open");
+        if (type === "payment") {
+          const tot = document.getElementById("price-total");
+          if (tot)
+            document.getElementById("modal-pay-amount").textContent =
+              "Total: " + (tot.textContent || "₹0");
+        }
+      }
+      function closeModal(e) {
+        if (e.target === document.getElementById("modal-overlay"))
+          closeModalDirect();
+      }
+      function closeModalDirect() {
+        document.getElementById("modal-overlay").classList.remove("open");
+      }
+      function openPayment() {
+        const svc = document.getElementById("service-select").value;
+        const ac = document.getElementById("acres-input").value;
+        if (!svc || !ac) {
+          showToast("Please select a service and enter acreage first", "⚠️");
+          return;
+        }
+        openModal("payment");
+      }
+      function completePay(method) {
+        closeModalDirect();
+        showToast(
+          `Payment via ${method} successful! Booking confirmed 🎉`,
+          "✅",
+        );
+      }
+
+      // TOAST
+      let toastTimer;
+      function showToast(msg, icon) {
+        const t = document.getElementById("toast");
+        t.innerHTML = `<span>${icon}</span> ${msg}`;
+        t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove("show"), 3500);
+      }
+
+      // LANG
+      let isHindi = false;
+      const translations = {
+        heroSub: {
+          en: "Connect with certified drone operators for precision agriculture. Save up to 40% on input costs, cover more land faster.",
+          hi: "प्रमाणित ड्रोन ऑपरेटरों से जुड़ें। इनपुट लागत में 40% तक बचाएं, अधिक भूमि तेजी से कवर करें।",
+        },
+        servicesSub: {
+          en: "From pesticide spraying to NDVI crop analysis — our drone operators cover every agricultural need with precision and efficiency.",
+          hi: "कीटनाशक छिड़काव से लेकर NDVI फसल विश्लेषण तक — हमारे ड्रोन ऑपरेटर हर कृषि आवश्यकता को कवर करते हैं।",
+        },
+      };
+      function toggleLang() {
+        isHindi = !isHindi;
+        document.getElementById("lang-label").textContent =
+          isHindi ? "English" : "हिंदी";
+        const lang = isHindi ? "hi" : "en";
+        document.getElementById("hero-sub").textContent =
+          translations.heroSub[lang];
+        document.getElementById("services-sub").textContent =
+          translations.servicesSub[lang];
+        showToast(
+          isHindi ? "भाषा हिंदी में बदली गई 🇮🇳" : "Language changed to English",
+          "🌐",
+        );
+      }
+
+      // SCROLL ANIMATIONS
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("visible");
+          });
+        },
+        { threshold: 0.1 },
+      );
+      document.querySelectorAll(".fade-up").forEach((el) => obs.observe(el));
+
+      // NAV SCROLL
+      window.addEventListener("scroll", () => {
+        const nav = document.getElementById("navbar");
+        nav.style.boxShadow =
+          window.scrollY > 20 ? "0 2px 20px rgba(0,0,0,0.08)" : "none";
+      });
+
+      // Set min date for booking
+      const dateInput = document.getElementById("date-input");
+      if (dateInput) {
+        dateInput.min = new Date().toISOString().split("T")[0];
+      }
+
+      // Animated progress
+      let pct = 67;
+      setInterval(() => {
+        pct = Math.min(99, pct + Math.random() * 0.3);
+        const p = Math.round(pct);
+        const el = document.getElementById("prog-pct");
+        const fill = document.getElementById("prog-fill");
+        if (el) el.textContent = p + "%";
+        if (fill) fill.style.width = p + "%";
+      }, 2000);
+
+      // Mobile menu
+      function toggleMenu() {
+        const links = document.querySelector(".nav-links");
+        const ctas = document.querySelector(".nav-ctas");
+        if (!links) return;
+        const shown = links.style.display === "flex";
+        links.style.cssText =
+          shown ? "" : (
+            "display:flex;flex-direction:column;position:fixed;top:68px;left:0;right:0;background:white;padding:20px 5%;z-index:999;border-bottom:1px solid #EEF2EE;gap:16px;"
+          );
+        if (ctas)
+          ctas.style.cssText =
+            shown ? "" : (
+              "display:flex;position:fixed;top:calc(68px + 180px);left:0;right:0;background:white;padding:16px 5%;z-index:999;gap:12px;border-bottom:1px solid #EEF2EE;"
+            );
+      }
+    </script>
+  </body>
+</html>
